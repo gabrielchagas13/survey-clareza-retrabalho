@@ -258,7 +258,7 @@ with abas[0]:
                 text=f"{rec - desc} de 60 respostas válidas pretendidas "
                      f"({'mínimo de 50 atingido' if rec - desc >= 50 else f'faltam {50 - (rec - desc)} para o mínimo'})")
 
-    esq, dir_ = st.columns(2)
+    esq, _ = st.columns(2)
     with esq:
         st.subheader("Limpeza dos dados")
         st.caption("Cada resposta passa pelas verificações na ordem abaixo; é descartada no "
@@ -286,26 +286,6 @@ with abas[0]:
         html += f'<div class="check total"><span>Respostas válidas</span><span>{rec - desc}</span></div>'
         
         st.markdown(html, unsafe_allow_html=True)
-    with dir_:
-        st.subheader("Evolução da coleta")
-        if "TS" in df_all and df_all["TS"].notna().any():
-            t = df_all.dropna(subset=["TS"]).sort_values("TS")
-            t["Válida"] = t["Motivo"].isna()
-            dia = t.groupby(t["TS"].dt.date).agg(Recebidas=("Válida", "size"),
-                                                 Válidas=("Válida", "sum")).cumsum()
-            fig = go.Figure()
-            fig.add_scatter(x=dia.index, y=dia["Recebidas"], name="Recebidas (acum.)",
-                            mode="lines+markers", line_color="#7a9cc6")
-            fig.add_scatter(x=dia.index, y=dia["Válidas"], name="Válidas (acum.)",
-                            mode="lines+markers", line_color="#1f3a5f")
-            fig.add_hline(y=50, line_dash="dot", annotation_text="mínimo 50")
-            fig.add_hline(y=60, line_dash="dash", annotation_text="meta 60")
-            fig.update_layout(height=330, margin=dict(t=10, l=10, r=10, b=10),
-                              legend=dict(orientation="h", y=-0.2), hovermode="x unified")
-            st.plotly_chart(fig, use_container_width=True)
-            st.caption("Útil como evidência da coleta: mostra o ritmo de respostas por dia.")
-        else:
-            st.write("O CSV não tem carimbo de data/hora.")
 
     st.subheader(f"Perfil das respostas válidas (n = {n})")
     if n:
