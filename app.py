@@ -179,7 +179,7 @@ with aba_resumo:
     val_r = int(df_all["Motivo"].isna().sum())
     k1, k2, k3 = st.columns(3)
     k1.metric("Respostas recebidas", rec_r)
-    k2.metric("Respostas válidas", val_r, f"{rec_r - val_r} descartada(s)", delta_color="off")
+    k3.metric("Margem de erro (95%)", f"±{f2(an.margem_erro(val_r) * 100, 1)} p.p.")
         k4.metric("Período de coleta", f"{df_all['TS'].min():%d/%m} → {df_all['TS'].max():%d/%m}")
     st.write("")
     if n >= 4:
