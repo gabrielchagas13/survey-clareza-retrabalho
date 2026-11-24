@@ -627,7 +627,7 @@ with abas[4]:
                           margin=dict(t=20), legend=dict(orientation="h", y=-0.2))
         st.plotly_chart(fig, width="stretch")
         r = an.spearman_boot(d[x], d[y], n_boot=1000)
-        k1, k2, k3 = st.columns(3)
+        k1, k2, k3, k4 = st.columns(4)
         k1.metric("rho de Spearman", f2(r["rho"]))
         k2.metric("IC 95% (bootstrap)", f"[{f2(r['ic'][0])}; {f2(r['ic'][1])}]")
         k3.metric("p (sem correção)", fmt_p(r["p"]))
