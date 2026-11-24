@@ -250,9 +250,6 @@ with abas[0]:
     c2.metric("Descartadas", desc)
     c3.metric("Válidas", rec - desc)
     c4.metric("Meta do protocolo", "60 (mín. 50)")
-    if "TS" in df_all and df_all["TS"].notna().any():
-        st.caption(f"Período das respostas: {df_all['TS'].min():%d/%m/%Y %H:%M} a "
-                   f"{df_all['TS'].max():%d/%m/%Y %H:%M}")
 
     st.progress(min(1.0, (rec - desc) / 60),
                 text=f"{rec - desc} de 60 respostas válidas pretendidas "
