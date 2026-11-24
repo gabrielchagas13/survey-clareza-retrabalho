@@ -177,11 +177,9 @@ def card(titulo, grande, texto, tags=()):
 with aba_resumo:
     rec_r = len(df_all)
     val_r = int(df_all["Motivo"].isna().sum())
-    k1, k2, k3, k4 = st.columns(4)
+    k1, k2, k3 = st.columns(3)
     k1.metric("Respostas recebidas", rec_r)
     k2.metric("Respostas válidas", val_r, f"{rec_r - val_r} descartada(s)", delta_color="off")
-    k3.metric("Margem de erro (95%)", f"±{f2(an.margem_erro(val_r) * 100, 1)} p.p.")
-    if "TS" in df_all and df_all["TS"].notna().any():
         k4.metric("Período de coleta", f"{df_all['TS'].min():%d/%m} → {df_all['TS'].max():%d/%m}")
     st.write("")
     if n >= 4:
@@ -629,7 +627,7 @@ with abas[4]:
                           margin=dict(t=20), legend=dict(orientation="h", y=-0.2))
         st.plotly_chart(fig, width="stretch")
         r = an.spearman_boot(d[x], d[y], n_boot=1000)
-        k1, k2, k3, k4 = st.columns(4)
+        k1, k2, k3 = st.columns(3)
         k1.metric("rho de Spearman", f2(r["rho"]))
         k2.metric("IC 95% (bootstrap)", f"[{f2(r['ic'][0])}; {f2(r['ic'][1])}]")
         k3.metric("p (sem correção)", fmt_p(r["p"]))
@@ -751,10 +749,10 @@ with abas[7]:
                 "desfocados para não expor possíveis respondentes.")
     EVID = BASE / "evidencias"
     legendas = {
-        "1_whatsapp_forceone.png": "WhatsApp: grupo de equipe de empresa (08:11)",
+        "1_whatsapp_forceone.png": "WhatsApp: grupo de equipe de empresa",
         "2_whatsapp_ti.png": "WhatsApp: grupo de TI",
-        "3_discord_fab_software.png": "Discord: comunidade de desenvolvimento, 23/11/2026 16:29",
-        "4_whatsapp_pinguins.png": "WhatsApp: grupo de amigos da área (10:38)",
+        "3_discord_fab_software.png": "Discord: comunidade de desenvolvimento",
+        "4_whatsapp_pinguins.png": "WhatsApp: grupo de amigos da área",
     }
     if EVID.exists():
         imgs = sorted(EVID.glob("*.png"))
